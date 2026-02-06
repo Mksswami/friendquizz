@@ -1,0 +1,48 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container">
+
+    <h2 class="mb-3">📝 Attempt Quiz</h2>
+
+    <form action="/quiz/<%= id %>/ans" method="post">
+
+        <input 
+            type="text" 
+            name="name" 
+            placeholder="Enter your name"
+            class="form-control mb-4"
+            required
+        >
+
+        <% foundquiz.questions.forEach((q, i) => { %>
+
+            <div class="mb-3 text-start">
+                <p><strong><%= i + 1 %>. <%= q.questionText %></strong></p>
+
+                <% q.options.forEach(opt => { %>
+                    <div class="form-check">
+                        <input 
+                            class="form-check-input"
+                            type="radio" 
+                            name="answer_<%= q._id %>" 
+                            value="<%= opt %>" 
+                            required
+                        >
+                        <label class="form-check-label">
+                            <%= opt %>
+                        </label>
+                    </div>
+                <% }) %>
+            </div>
+
+            <hr>
+
+        <% }) %>
+
+        <button type="submit" class="btn btn-success w-100 mt-3">
+            Submit Quiz
+        </button>
+
+    </form>
+
+</div>

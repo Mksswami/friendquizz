@@ -1,0 +1,44 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container">
+
+    <h2>Select Questions</h2>
+    <p>You can only select 10 questions out of 16</p>
+
+    <form action="/create-quiz" method="POST">
+
+        <input 
+            type="text" 
+            name="creatorName" 
+            placeholder="Enter your name" 
+            class="form-control mb-3"
+            required
+        >
+
+        <% questions.forEach(qp => { %>
+            <div class="mb-3 text-start">
+
+                <label>
+                    <input type="checkbox" name="selectedQuestions" value="<%= qp._id %>">
+                    <strong><%= qp.questionText %></strong>
+                </label>
+
+                <div class="ms-3 mt-2">
+                    <% qp.options.forEach(opt => { %>
+                        <label class="me-2">
+                            <input type="radio" name="answer_<%= qp._id %>" value="<%= opt %>">
+                            <%= opt %>
+                        </label>
+                    <% }) %>
+                </div>
+
+            </div>
+            <hr>
+        <% }) %>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Create Quiz
+        </button>
+    </form>
+
+</div>

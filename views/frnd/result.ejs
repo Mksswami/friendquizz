@@ -1,0 +1,44 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container">
+
+    <h1>🎯 Quiz Result</h1>
+
+    <!-- Friend name -->
+    <h3>Hey <%= name %> 👋</h3>
+
+    <!-- Score display -->
+    <p class="score">
+        You scored <strong><%= score %></strong> out of <%= total %>
+    </p>
+
+    <!-- Emoji reaction -->
+    <% if (score === total) { %>
+        <h2>🏆 Perfect! You know me best!</h2>
+    <% } else if (score >= total / 2) { %>
+        <h2>😄 Not bad! You know me well.</h2>
+    <% } else { %>
+        <h2>😢 You need to know me better!</h2>
+    <% } %>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard">
+        <h3>🏅 Leaderboard</h3>
+
+        <% if (!responses || responses.length === 0) { %>
+            <p>No attempts yet.</p>
+        <% } else { %>
+            <ul>
+                <% responses.forEach(r => { %>
+                    <li>
+                        <strong><%= r.friendName %></strong> — <%= r.score %> / <%= total %>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </div>
+
+    <!-- Play again -->
+    <a href="/" class="btn btn-primary mt-3">Play Again</a>
+
+</div>
